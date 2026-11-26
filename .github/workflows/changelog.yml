@@ -1,24 +1,33 @@
 ---
-name: "Requires Changelog"
+# Copy to .github/workflows/changelog.yml in the collection repository and pin
+# the reusable workflow to a release commit SHA.
+#
+# Pull requests that change existing plugins, modules, roles, playbooks or
+# meta/runtime.yml must add a fragment to changelogs/fragments/. To bypass the
+# check (for example for CI-only or test-only changes), add the skip-changelog
+# label to the pull request. The label must exist in the repository.
+name: Changelog
+
+on: # yamllint disable-line rule:truthy
+  pull_request:
+    # labeled/unlabeled re-run the check when the skip-changelog label changes.
+    types:
+      - opened
+      - reopened
+      - labeled
+      - unlabeled
+      - synchronize
+    branches:
+      - main
+      - stable-*
 
 concurrency:
-  group: ${{ github.head_ref || github.run_id }}-changelog
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
-on:  # yamllint disable-line rule:truthy
-  pull_request:
-    branches: [main]
+permissions:
+  contents: read
 
 jobs:
   changelog:
-    name: Requires changelog
-    runs-on: ubuntu-latest
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-changelog') }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Validate changelog
-        uses: ansible/ansible-content-actions/.github/actions/ansible_validate_changelog@main
+    uses: eco-ansible-content/collections-standards/.github/workflows/changelog.yml@49c5370064753b62b01792f25473cf58b05b5d47 # 0.0.3
