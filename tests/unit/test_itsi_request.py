@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 
 import pytest
 from ansible_collections.splunk.itsi.plugins.module_utils.itsi_request import ItsiRequest
-from conftest import make_mock_conn
+from ansible_collections.splunk.itsi.tests.unit.conftest import make_mock_conn
 
 
 # ---------------------------------------------------------------------------

@@ -18,7 +18,7 @@ from ansible_collections.splunk.itsi.plugins.modules.itsi_update_episode_details
     _build_update_data,
     main,
 )
-from conftest import (
+from ansible_collections.splunk.itsi.tests.unit.conftest import (
     AnsibleExitJson,
     AnsibleFailJson,
     make_mock_conn,

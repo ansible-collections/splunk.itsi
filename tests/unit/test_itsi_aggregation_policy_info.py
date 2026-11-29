@@ -29,7 +29,7 @@ from ansible_collections.splunk.itsi.plugins.modules.itsi_aggregation_policy_inf
     get_aggregation_policies_by_title,
     main,
 )
-from conftest import (
+from ansible_collections.splunk.itsi.tests.unit.conftest import (
     AnsibleExitJson,
     AnsibleFailJson,
     make_mock_conn,

@@ -33,7 +33,7 @@ from ansible_collections.splunk.itsi.plugins.module_utils.correlation_search_uti
 from ansible_collections.splunk.itsi.plugins.modules.itsi_correlation_search_info import (
     main,
 )
-from conftest import (
+from ansible_collections.splunk.itsi.tests.unit.conftest import (
     AnsibleExitJson,
     AnsibleFailJson,
     make_mock_conn,

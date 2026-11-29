@@ -17,7 +17,7 @@ from ansible_collections.splunk.itsi.plugins.modules.itsi_glass_table import (
     _sync_title_desc_into_definition,
     main,
 )
-from conftest import (
+from ansible_collections.splunk.itsi.tests.unit.conftest import (
     AnsibleExitJson,
     AnsibleFailJson,
     make_mock_conn,
