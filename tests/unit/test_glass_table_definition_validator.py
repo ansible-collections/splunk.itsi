@@ -215,3 +215,17 @@ class TestMultipleErrors:
         defn["layout"]["tabs"]["items"] = [{"layoutId": "layout_bad"}]
         errors = validator._validate_referential_integrity(defn)
         assert len(errors) >= 3
+
+
+def test_reference_validation_preserves_input(validator):
+    """Report invalid references without changing the input definition."""
+    definition = deepcopy(VALID_DEFINITION)
+    definition["visualizations"]["viz_1"]["dataSources"]["primary"] = "ds_missing"
+    definition["layout"]["structure"][0]["item"] = "viz_missing"
+    original = deepcopy(definition)
+
+    errors = validator._validate_referential_integrity(definition)
+
+    assert any("ds_missing" in error for error in errors)
+    assert any("viz_missing" in error for error in errors)
+    assert definition == original
