@@ -27,7 +27,6 @@ build_ignore:
   - .flake8
   - .github
   - .gitignore
-  - .pre-commit-config.yaml
   - .prettierignore
   - .pytest_cache
   - .vscode

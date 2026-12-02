@@ -2,7 +2,7 @@
 name: "Network Integration Tests"
 
 concurrency:
-  group: ${{ github.actor == 'pre-commit-ci[bot]' && format('integration-bot-{0}', github.run_id) || 'integration' }}
+  group: integration
   cancel-in-progress: true
 
 on:
@@ -27,7 +27,6 @@ jobs:
     # self-hosted runner resources are made available to PR code.
     environment:
       name: ${{ github.event_name == 'schedule' && 'eco-itsi-daily' || 'eco-itsi-protected' }}
-    if: github.actor != 'pre-commit-ci[bot]'
     steps:
       - run: echo "Deployment approved"
 
