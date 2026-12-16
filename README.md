@@ -241,6 +241,7 @@ If no targets apply, the workflow skips approval and integration tests.
 
 Every Monday at 02:00 UTC, the weekly workflow runs all targets on ansible-core 2.16, 2.18, 2.20, 2.21, and 2.22.
 The workflow runs one version at a time.
+Scheduled runs start automatically without approval.
 To run the complete suite manually, start the **Integration Weekly** workflow.
 Manual runs require approval.
 
