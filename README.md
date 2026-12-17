@@ -1,7 +1,7 @@
 # Splunk ITSI Ansible Collection
 
 [![Collection Tests](https://github.com/ansible-collections/splunk.itsi/actions/workflows/tests.yml/badge.svg?event=schedule)](https://github.com/ansible-collections/splunk.itsi/actions/workflows/tests.yml)
-[![Integration Tests](https://github.com/ansible-collections/splunk.itsi/actions/workflows/network_integration.yml/badge.svg?branch=main&event=schedule)](https://github.com/ansible-collections/splunk.itsi/actions/workflows/network_integration.yml)
+[![Weekly Integration Tests](https://github.com/ansible-collections/splunk.itsi/actions/workflows/ansible-integration-weekly.yml/badge.svg?branch=main&event=schedule)](https://github.com/ansible-collections/splunk.itsi/actions/workflows/ansible-integration-weekly.yml)
 [![SonarCloud Coverage](https://sonarcloud.io/api/project_badges/measure?project=ansible-collections_splunk.itsi&metric=coverage)](https://sonarcloud.io/project/overview?id=ansible-collections_splunk.itsi)
 
 This is the [Ansible Collection](https://docs.ansible.com/ansible/latest/user_guide/collections_using.html)
@@ -232,6 +232,22 @@ Sanity and unit tests run automatically on every pull request and on a nightly s
 - `stable-2.18`
 - `stable-2.20`
 - `stable-2.21`
+
+### Network integration tests
+
+Pull requests to `main` that change plugins or integration tests use `stable-2.18` with Python 3.12.
+The workflow selects the affected targets before it requests approval.
+If no targets apply, the workflow skips approval and integration tests.
+
+Every Monday at 02:00 UTC, the weekly workflow runs all targets on ansible-core 2.16, 2.18, 2.20, 2.21, and 2.22.
+The workflow runs one version at a time.
+Scheduled runs start automatically without approval.
+To run the complete suite manually, start the **Integration Weekly** workflow.
+Manual runs require approval.
+
+If the module name differs from the test target name, add the module name to the target's `aliases` file.
+Use one line per module.
+These entries help `ansible-test` select targets for changes to modules and shared utilities.
 
 ### Splunk ITSI versions
 
